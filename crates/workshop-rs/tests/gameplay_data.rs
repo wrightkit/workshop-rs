@@ -414,7 +414,11 @@ fn embedded_hudson_is_an_official_source_only_hero() {
     let catalog = builtin().unwrap();
     let hudson = catalog.hero_by_id("hudson").unwrap();
     assert_eq!(hudson.role().unwrap().value().as_str(), "damage");
-    for (locale, name) in [("en-US", "Hudson"), ("zh-CN", "哈德逊"), ("zh-TW", "哈德遜")] {
+    for (locale, name) in [
+        ("en-US", "Hudson"),
+        ("zh-CN", "哈德逊"),
+        ("zh-TW", "哈德遜"),
+    ] {
         assert_eq!(hudson.name().value().get(locale), Some(name));
     }
     for (slot, en, zh_cn) in [
