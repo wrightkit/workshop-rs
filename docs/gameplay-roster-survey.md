@@ -7,9 +7,10 @@ user-provided `workshop-data` export at commit
 `meta.topLevelKeyCounts.heroes` is 53. The export records Workshop-facing
 canonical hero and logical-slot topology plus localized/display names; unsupported gameplay
 facts remain absent until separately sourced. The embedded dataset additionally
-carries `doctrine` (primaryFire, secondaryFire, ability1, ability2, ultimate)
-with official-source-only attribution — the hero is not present in this export,
-so it does not appear in the table below.
+carries `doctrine` (primaryFire, secondaryFire, ability1, ability2, ultimate) and
+`hudson` (primaryFire, secondaryFire, ability1, ability2, passive, ultimate)
+with official-source-only attribution — neither hero is present in this export,
+so they do not appear in the table below.
 
 | Hero identity | Named logical slots in source data |
 | --- | --- |
@@ -66,6 +67,14 @@ so it does not appear in the table below.
 | hazard | primaryFire, secondaryFire, ability1, ability2, ultimate |
 | wuyang | secondaryFire, ability1, ability2, ultimate |
 | vendetta | primaryFire, secondaryFire, ability1, ability2, ultimate |
+
+The two official-source-only heroes are listed here for kit topology only, with
+no export backing:
+
+| Hero identity | Named logical slots in source data |
+| --- | --- |
+| doctrine | primaryFire, secondaryFire, ability1, ability2, ultimate |
+| hudson | primaryFire, secondaryFire, ability1, ability2, passive, ultimate |
 
 ## Topology categories
 

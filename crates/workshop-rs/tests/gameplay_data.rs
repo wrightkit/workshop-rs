@@ -410,6 +410,31 @@ fn embedded_doctrine_is_an_official_source_only_hero() {
 }
 
 #[test]
+fn embedded_hudson_is_an_official_source_only_hero() {
+    let catalog = builtin().unwrap();
+    let hudson = catalog.hero_by_id("hudson").unwrap();
+    assert_eq!(hudson.role().unwrap().value().as_str(), "damage");
+    for (locale, name) in [("en-US", "Hudson"), ("zh-CN", "哈德逊"), ("zh-TW", "哈德遜")] {
+        assert_eq!(hudson.name().value().get(locale), Some(name));
+    }
+    for (slot, en, zh_cn) in [
+        ("primaryFire", "Interrogator", "审讯者"),
+        ("secondaryFire", "Weatherproof", "挡雨伞"),
+        ("ability1", "Roughhouse", "大摆拳"),
+        ("ability2", "High Line", "飞檐索"),
+        ("ultimate", "Lights Out", "关灯开揍"),
+        ("passive", "Stakeout", "严密盯梢"),
+    ] {
+        let ability = hudson.ability(&LogicalSlot::new(slot)).unwrap();
+        assert_eq!(ability.name().value().get("en-US"), Some(en));
+        assert_eq!(ability.name().value().get("zh-CN"), Some(zh_cn));
+    }
+    for source_record in hudson.sources().iter().chain(hudson.name().sources()) {
+        assert_eq!(source_record.source, OFFICIAL_HERO_SOURCE);
+    }
+}
+
+#[test]
 fn official_zh_cn_names_fill_export_gaps() {
     let catalog = builtin().unwrap();
     for (hero_id, slot, variant, zh_cn) in [
@@ -494,7 +519,7 @@ fn representative_hero_and_ability_records_round_trip_through_json() {
 #[test]
 fn loader_rejects_stale_digest_and_unsupported_schema() {
     let stale = GAMEPLAY_DATA.replacen(
-        "0f80dcfbf4014ffe68d05ffba471d26e221ca6789407af6dc4c7eb601e284a87",
+        "1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f",
         "e15bf17d413e7057bc7ef25e90a6e33df1a79e279a9dbff41e643a30fb9f7635",
         1,
     );

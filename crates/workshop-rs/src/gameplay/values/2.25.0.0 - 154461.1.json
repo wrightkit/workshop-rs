@@ -505,6 +505,35 @@
       ]
     },
     {
+      "id": "hudson",
+      "values": [
+        {
+          "kind": "health",
+          "pool": "health",
+          "amount": 275
+        },
+        {
+          "kind": "cooldown",
+          "slot": "secondaryFire",
+          "seconds": 8
+        },
+        {
+          "kind": "cooldown",
+          "slot": "ability1",
+          "seconds": 6
+        },
+        {
+          "kind": "cooldown",
+          "slot": "ability2",
+          "seconds": 6
+        },
+        {
+          "kind": "ultimateCost",
+          "points": 2100
+        }
+      ]
+    },
+    {
       "id": "illari",
       "values": [
         {
