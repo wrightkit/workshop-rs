@@ -6,7 +6,7 @@
     },
     "enums": {
       "matched": 728,
-      "total": 729
+      "total": 730
     },
     "events": {
       "matched": 13,
@@ -26,7 +26,7 @@
     },
     "total": {
       "matched": 1255,
-      "total": 1259
+      "total": 1260
     },
     "values": {
       "matched": 259,
@@ -37,6 +37,12 @@
     {
       "en-US": "Doctrine",
       "id": "Hero.DOCTRINE",
+      "kind": "enum member",
+      "reason": "no exact en-US match in the export"
+    },
+    {
+      "en-US": "Hudson",
+      "id": "Hero.HUDSON",
       "kind": "enum member",
       "reason": "no exact en-US match in the export"
     },

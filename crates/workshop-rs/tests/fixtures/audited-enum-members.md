@@ -362,6 +362,7 @@ against it and reports missing or extra canonical members.
 | `Hero` | `GENJI` |
 | `Hero` | `HANZO` |
 | `Hero` | `HAZARD` |
+| `Hero` | `HUDSON` |
 | `Hero` | `ILLARI` |
 | `Hero` | `JETPACK_CAT` |
 | `Hero` | `JINYU` |
