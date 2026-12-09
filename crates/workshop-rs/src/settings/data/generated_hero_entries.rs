@@ -17,6 +17,7 @@ pub(crate) static GENERATED_HERO_NAMES: &[NameMap] = &[
     named("genji", "Genji"),
     named("hanzo", "Hanzo"),
     named("hazard", "Hazard"),
+    named("hudson", "Hudson"),
     named("illari", "Illari"),
     named("jetpackCat", "Jetpack Cat"),
     named("junkerQueen", "Junker Queen"),

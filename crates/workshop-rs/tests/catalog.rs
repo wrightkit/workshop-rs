@@ -659,6 +659,12 @@ fn exercised_enum_domains_resolve_members_to_canonical_identity() {
         catalog.resolve_enum_member("Hero", &zh(), "血律"),
         Some(("Hero".to_string(), "DOCTRINE".to_string()))
     );
+    // Hudson is likewise official-source-only: closed-beta and season-page
+    // aliases, absent from the pinned export.
+    assert_eq!(
+        catalog.resolve_enum_member("Hero", &zh(), "哈德逊"),
+        Some(("Hero".to_string(), "HUDSON".to_string()))
+    );
     assert_eq!(
         catalog.enum_spelling("Hero", &en(), "WRECKING_BALL"),
         Some("Wrecking Ball")

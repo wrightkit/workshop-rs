@@ -8800,7 +8800,7 @@
       }
     }
   ],
-  "digest": "d4d0737ffcf78e3b54ed08a4d66ca2eec05c74c2d04af8e5967e1dbd33d5840b",
+  "digest": "a13e37bdff10780071e83e94022422af1635e9a16ab17d937c4295dc49c1edb5",
   "enums": [
     {
       "domain": "Impulse",
@@ -15676,6 +15676,14 @@
             "zh-TW": "血律"
           },
           "id": "DOCTRINE"
+        },
+        {
+          "aliases": {
+            "en-US": "Hudson",
+            "zh-CN": "哈德逊",
+            "zh-TW": "哈德遜"
+          },
+          "id": "HUDSON"
         }
       ]
     },

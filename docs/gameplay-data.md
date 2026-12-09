@@ -24,7 +24,7 @@ so formatting and input key order do not change the identity. The loader also
 sorts heroes and abilities before building lookup indexes.
 
 The committed dataset identity is version `2026-10-06` with digest
-`sha256:0f80dcfbf4014ffe68d05ffba471d26e221ca6789407af6dc4c7eb601e284a87`.
+`sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f`.
 
 ## Source records and known gaps
 
@@ -41,7 +41,11 @@ ability-slot order, and localized names come from the official localized hero
 detail pages and the official Overwatch China hero detail, accessed
 2026-10-08. The canonical catalog carries the same boundary: `Hero.DOCTRINE`
 is an official-source-only member recorded as an unmatched exclusion in the
-corpus manifest. zh-CN names absent from the
+corpus manifest. Hudson (`hudson`, damage) is recorded the same way: the export
+predates his Season 6 release, so his identity, role, ability-slot order, and
+localized names come from the official localized hero detail pages and the
+official Overwatch China hero detail, accessed 2026-12-09, and `Hero.HUDSON`
+is a second official-source-only member and corpus exclusion. zh-CN names absent from the
 export (D.Mon's kit and hero name, the Bastion/D.Va/Ramattra variant
 primaries, and Sojourn's Charged Shot) are likewise filled from the official
 Overwatch China hero detail pages and patch notes, accessed 2026-10-08.

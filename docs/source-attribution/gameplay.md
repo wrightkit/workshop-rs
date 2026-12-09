@@ -23,14 +23,16 @@ carries no `zh-CN` spellings for them yet.
 
 One hero, Doctrine, is not present in the pinned export at all: its entire
 record is sourced from the official localized hero detail pages and the
-official Overwatch China hero detail, accessed 2026-10-08. zh-CN names absent
+official Overwatch China hero detail, accessed 2026-10-08. Hudson is recorded
+the same way, accessed 2026-12-09, because the export predates his Season 6
+release. zh-CN names absent
 from the export (D.Mon's kit and hero name, the Bastion/D.Va/Ramattra variant
 primaries, and Sojourn's Charged Shot) are filled from the official Overwatch
 China hero detail pages (`ow.blizzard.cn/heroes/<id>/`) and patch notes,
 accessed 2026-10-08.
 
 The current identity digest is
-`sha256:0f80dcfbf4014ffe68d05ffba471d26e221ca6789407af6dc4c7eb601e284a87`.
+`sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f`.
 
 Representative ability keywords are semantic labels, not Blizzard or Workshop
 enum values. Their labels and the six variant names/shapes are source-linked to

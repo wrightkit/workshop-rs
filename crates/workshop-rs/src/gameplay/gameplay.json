@@ -3400,6 +3400,221 @@
         {
           "sources": [
             {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Interrogator",
+              "zh-CN": "审讯者",
+              "zh-TW": "審問官"
+            }
+          },
+          "slot": "primaryFire"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Weatherproof",
+              "zh-CN": "挡雨伞",
+              "zh-TW": "風雨無阻"
+            }
+          },
+          "slot": "secondaryFire"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Roughhouse",
+              "zh-CN": "大摆拳",
+              "zh-TW": "大打出手"
+            }
+          },
+          "slot": "ability1"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "High Line",
+              "zh-CN": "飞檐索",
+              "zh-TW": "高空繩索"
+            }
+          },
+          "slot": "ability2"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Lights Out",
+              "zh-CN": "关灯开揍",
+              "zh-TW": "天昏地暗"
+            }
+          },
+          "slot": "ultimate"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Stakeout",
+              "zh-CN": "严密盯梢",
+              "zh-TW": "盯梢"
+            }
+          },
+          "slot": "passive"
+        }
+      ],
+      "sources": [
+        {
+          "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+          "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+          "source": "Blizzard Entertainment official Overwatch hero detail"
+        }
+      ],
+      "id": "hudson",
+      "name": {
+        "sources": [
+          {
+            "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+            "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+            "source": "Blizzard Entertainment official Overwatch hero detail"
+          },
+          {
+            "locator": "https://ow.blizzard.cn/heroes/hudson/",
+            "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+            "source": "Blizzard Entertainment official Overwatch hero detail"
+          }
+        ],
+        "value": {
+          "en-US": "Hudson",
+          "zh-CN": "哈德逊",
+          "zh-TW": "哈德遜"
+        }
+      },
+      "role": {
+        "sources": [
+          {
+            "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+            "note": "role metadata; accessed 2026-12-09",
+            "source": "Blizzard Entertainment official Overwatch hero detail"
+          }
+        ],
+        "value": "damage"
+      }
+    },
+    {
+      "abilities": [
+        {
+          "sources": [
+            {
               "locator": "data.heroes.illari.ability1",
               "note": "commitDate=2026-10-06",
               "source": "workshop-data/workshop-data.json@5a7d0e294b8cad73b9701987bb584d0551d7fa4d"
@@ -9719,7 +9934,7 @@
   ],
   "identity": {
     "datasetId": "overwatch-workshop-hero-gameplay",
-    "digest": "sha256:0f80dcfbf4014ffe68d05ffba471d26e221ca6789407af6dc4c7eb601e284a87",
+    "digest": "sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f",
     "license": "MIT-compatible user-provided export",
     "reviewed": true,
     "source": "workshop-data/workshop-data.json@5a7d0e294b8cad73b9701987bb584d0551d7fa4d",

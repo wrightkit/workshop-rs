@@ -6,7 +6,7 @@
     },
     "heroes": {
       "matched": 42,
-      "total": 54
+      "total": 55
     },
     "labels": {
       "matched": 181,
@@ -2085,6 +2085,11 @@
       "en-US": "Doctrine",
       "reason": "no exact en-US match in the export",
       "surface": "hero.doctrine.name"
+    },
+    {
+      "en-US": "Hudson",
+      "reason": "no exact en-US match in the export",
+      "surface": "hero.hudson.name"
     },
     {
       "en-US": "Enabled",
