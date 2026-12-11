@@ -99,6 +99,14 @@ canonical WIR.
   `AGENTS.md`).
   Each mapping records its export source paths; settings without a mapping
   continue to fail explicitly.
+* Two `heroes` rows in that corpus are not export-derived: `Doctrine` (`血律`
+  zh-CN/zh-TW) and `Hudson` (`哈德逊` zh-CN, `哈德遜` zh-TW) come from the same
+  official hero-detail pages recorded above, because the pinned export predates
+  both heroes and the settings block header otherwise fails closed in every
+  non-en-US locale. These rows are a hotfix, not a generator output: refreshing
+  the export or regenerating the corpus must either reproduce them from a
+  reviewed source or the generator must gain an explicit catalog-hero fallback
+  before the rows are dropped.
 
 All committed locale action, value, event, enum, and member spellings come from
 the JSON source data through the locale corpus pipeline. Parameter labels are a separate

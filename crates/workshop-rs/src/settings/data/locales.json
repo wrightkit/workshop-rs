@@ -2297,6 +2297,14 @@
       "zh-CN": "D.Va",
       "zh-TW": "D.Va"
     },
+    "Doctrine": {
+      "en-US": "Doctrine",
+      "sources": [
+        "https://ow.blizzard.cn/heroes/doctrine/"
+      ],
+      "zh-CN": "血律",
+      "zh-TW": "血律"
+    },
     "Domina": {
       "en-US": "Domina",
       "sources": [
@@ -2417,6 +2425,14 @@
       "tr-TR": "Hazard",
       "zh-CN": "骇灾",
       "zh-TW": "災害"
+    },
+    "Hudson": {
+      "en-US": "Hudson",
+      "sources": [
+        "https://ow.blizzard.cn/heroes/hudson/"
+      ],
+      "zh-CN": "哈德逊",
+      "zh-TW": "哈德遜"
     },
     "Illari": {
       "de-DE": "Illari",
