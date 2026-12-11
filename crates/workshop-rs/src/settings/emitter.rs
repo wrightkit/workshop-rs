@@ -371,7 +371,15 @@ impl EmitContext<'_> {
                             .contains("%1$s")
                             .then_some(entry.workshop_name)
                     }) {
-                        Some(template) => template.replace("%1$s", &ability),
+                        Some(template) => {
+                            // Compose the template in the target locale, the way
+                            // the settings parser matches it; an untranslated
+                            // template keeps its English text instead of failing.
+                            let template =
+                                table::localized_name(self.locale.as_str(), "labels", template)
+                                    .unwrap_or(template);
+                            template.replace("%1$s", &ability)
+                        }
                         None => self.setting_name(
                             "labels",
                             entry.workshop_name,

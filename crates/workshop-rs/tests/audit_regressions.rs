@@ -249,6 +249,27 @@ fn rowless_hero_composes_templated_labels() {
 }
 
 #[test]
+fn rowless_hero_composes_templated_labels_in_the_target_locale() {
+    let source = "settings\n{\n    heroes\n    {\n        Team 1\n        {\n            Doctrine\n            {\n                ability1Cooldown%: 50%\n            }\n            Hudson\n            {\n                ability1Cooldown%: 40%\n            }\n        }\n    }\n}";
+    let program = internal::parse(source);
+    let zh = workshop_rs::catalog::Locale::new("zh-CN");
+    let emitted = internal::emit_in(&program, &zh);
+    assert!(
+        emitted.contains("焕生无人机冷却时间: 50%"),
+        "the template must compose in zh-CN, got:\n{emitted}"
+    );
+    assert!(
+        emitted.contains("大摆拳冷却时间: 40%"),
+        "the template must compose in zh-CN, got:\n{emitted}"
+    );
+    assert!(
+        !emitted.contains("Cooldown Time"),
+        "no English template may reach a zh-CN emission, got:\n{emitted}"
+    );
+    internal::assert_reparse_equivalent_in(&program, &emitted, &zh);
+}
+
+#[test]
 fn wrecking_ball_zh_labels_bind_their_canonical_keys() {
     let zh = workshop_rs::catalog::Locale::new("zh-CN");
     let source = "settings\n{\n    heroes\n    {\n        Team 1\n        {\n            Wrecking Ball\n            {\n                工程抓钩冷却时间: 50%\n                感应护盾冷却时间: 80%\n                重力坠击冷却时间: 75%\n            }\n        }\n    }\n}";
