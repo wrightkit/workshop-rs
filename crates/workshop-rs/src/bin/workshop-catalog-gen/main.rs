@@ -326,6 +326,7 @@ fn native_spellings(catalog_json: &str) -> Result<(), Vec<String>> {
 
 mod corpus;
 mod descriptions;
+mod zh_gap_fill;
 
 #[cfg(test)]
 mod tests {

@@ -359,6 +359,7 @@ pub(crate) fn generate(
     let mut used_secondary_rules: std::collections::HashSet<(&'static str, Option<usize>)> =
         std::collections::HashSet::new();
     let mut zh_disagreements: Vec<String> = Vec::new();
+    let mut used_zh_gap_fills = std::collections::HashSet::new();
     let mut zh_resolve = |id: &str,
                           position: Option<usize>,
                           primary: Option<&str>,
@@ -393,7 +394,7 @@ pub(crate) fn generate(
             }
             (Some(primary), None) => Some(primary),
             (None, Some(secondary)) => Some(secondary),
-            (None, None) => None,
+            (None, None) => crate::zh_gap_fill::fill(id, position, &mut used_zh_gap_fills),
         }
     };
 
@@ -433,8 +434,6 @@ pub(crate) fn generate(
             let secondary_record = zh_source.secondary_by_name.get(&normalize_en_name(&en));
             if primary_record.is_none() && secondary_record.is_none() {
                 zh_unmatched.push(format!("{id} ({zh_name})"));
-                zh_gaps.push(id.clone());
-                zh_gaps.extend((0..params_len).map(|position| format!("{id}.params[{position}]")));
             }
             let primary_params = match primary_record {
                 Some(record) => zh_param_indexes(
@@ -515,10 +514,7 @@ pub(crate) fn generate(
                     zh_described += 1;
                     description.insert("zh-CN".to_string(), Value::String(text));
                 }
-                None if primary_record.is_some() || secondary_record.is_some() => {
-                    zh_gaps.push(id.clone())
-                }
-                None => {}
+                None => zh_gaps.push(id.clone()),
             }
             if !description.is_empty() {
                 record.insert("description".to_string(), Value::Object(description));
@@ -587,10 +583,7 @@ pub(crate) fn generate(
                                 zh_param_described += 1;
                                 texts.insert("zh-CN".to_string(), Value::String(text));
                             }
-                            None if primary_record.is_some() || secondary_record.is_some() => {
-                                zh_gaps.push(format!("{id}.params[{position}]"))
-                            }
-                            None => {}
+                            None => zh_gaps.push(format!("{id}.params[{position}]")),
                         }
                         if texts.is_empty() {
                             Value::Null
@@ -632,6 +625,7 @@ pub(crate) fn generate(
             ));
         }
     }
+    crate::zh_gap_fill::check_used(&used_zh_gap_fills)?;
     gaps.sort();
     gaps.dedup();
     zh_gaps.sort();
@@ -661,14 +655,11 @@ pub(crate) fn generate(
             "generator": "workshop-catalog-gen",
             "generatorVersion": env!("CARGO_PKG_VERSION"),
             "source": format!(
-                "en-US action/value and parameter descriptions imported from the pinned \
-                 workshop-data export at commit {commit} (in-game Workshop documentation \
-                 text); reviewed reductions for source text violating the content rules are \
-                 recorded in the importer's REVIEWED_TEXT table; zh-CN action/value and \
-                 parameter descriptions cross-checked from the two records of the zh-CN \
-                 source artifact; source disagreements arbitrate to the zh-name-keyed \
-                 record except the importer's ZH_USE_SECONDARY table, cleaned texts are \
-                 recorded verbatim and uncovered positions are explicit gaps"
+                "en-US descriptions imported from the pinned workshop-data export at commit {commit}; \
+                 reviewed reductions are in REVIEWED_TEXT; zh-CN descriptions are cross-checked \
+                 from the two zh-CN source records; disagreements arbitrate to the zh-name-keyed \
+                 record except ZH_USE_SECONDARY; remaining zh-CN gaps fill verbatim from \
+                 ZH_CLIENT_GAP_FILL (client zhCN export)"
             ),
             "license": "MIT (in-game Workshop documentation text and community zh-CN reference text; provenance in docs/source-attribution/catalog.md)",
             "reviewed": true,

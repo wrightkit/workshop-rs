@@ -1,5 +1,5 @@
 {
-  "digest": "04967d619bb17a8626dacf84c1b49c0aafe8496e1c6f15f739828948b8038448",
+  "digest": "e405e2a67d04cac26a9a96137071c01639063c31d43e0cb76ce993eeecca133e",
   "entries": {
     "actions": {
       "__abortIfConditionIsFalse__": {
@@ -21,19 +21,24 @@
         },
         "params": [
           {
-            "en-US": "The player whose variable is being modified in this loop. If multiple players are specified, the first player is used."
+            "en-US": "The player whose variable is being modified in this loop. If multiple players are specified, the first player is used.",
+            "zh-CN": "在此循环中改变此玩家的变量。如果指定了多个玩家，则使用第一个玩家。"
           },
           {
-            "en-US": "The variable being modified in this loop. It is set to the range start value when the loop begins, and the loop continues until the control variable reaches or passes the range stop value."
+            "en-US": "The variable being modified in this loop. It is set to the range start value when the loop begins, and the loop continues until the control variable reaches or passes the range stop value.",
+            "zh-CN": "此变量将在循环（执行）过程中被修改。循环开始时将其设为初始值，直到控制变量达到或超过终止值时循环结束。"
           },
           {
-            "en-US": "The control variable is set to this value when the loop begins."
+            "en-US": "The control variable is set to this value when the loop begins.",
+            "zh-CN": "当循环开始时，将控制变量设为此变量。"
           },
           {
-            "en-US": "If the control variable reaches or passes this value, then the loop will exit, and execution jumps to the next action after the end action. Whether this value is considered passed or not is based on whether the step value is negative or positive. If the control variable has already reached or passed this value when the loop begins, then the loop exits."
+            "en-US": "If the control variable reaches or passes this value, then the loop will exit, and execution jumps to the next action after the end action. Whether this value is considered passed or not is based on whether the step value is negative or positive. If the control variable has already reached or passed this value when the loop begins, then the loop exits.",
+            "zh-CN": "如果控制变量的值达到或超过此值，则退出循环，并跳转至End行动后的下一个行动继续执行。考察控制变量是否超过此值时，会根据步长值是正是负进行判断。如果控制变量在循环开始时已经达到或超过此值，则立即退出循环。"
           },
           {
-            "en-US": "This value is added to the control variable when the end action is reached. If this modification causes the control variable to reach or pass the range stop value, then the loop exits, and execution jumps to the next action after the end action. Otherwise, the loop continues, and execution jumps to the next action after the for action."
+            "en-US": "This value is added to the control variable when the end action is reached. If this modification causes the control variable to reach or pass the range stop value, then the loop exits, and execution jumps to the next action after the end action. Otherwise, the loop continues, and execution jumps to the next action after the for action.",
+            "zh-CN": "当达到End行动时，将此值加到控制变量上。如果此改动使控制变量达到或超过终止值，则退出循环，跳转执行End行动后的下一个行动。否则继续循环，并跳转至For行动后的下一个行动开始执行。"
           }
         ]
       },
@@ -921,12 +926,14 @@
       },
       "destroyAllProgressBarHudText": {
         "description": {
-          "en-US": "Destroys all Progress Bar HUD text that were created by the Create Progress Bar HUD Text Action."
+          "en-US": "Destroys all Progress Bar HUD text that were created by the Create Progress Bar HUD Text Action.",
+          "zh-CN": "消除由“创建进度条HUD文本”动作所创建的所有进度条HUD文本。"
         }
       },
       "destroyAllProgressBarInWorldText": {
         "description": {
-          "en-US": "Destroys all progress bar in-world texts that were created by the createProgressBarInWorldText() Action."
+          "en-US": "Destroys all progress bar in-world texts that were created by the createProgressBarInWorldText() Action.",
+          "zh-CN": "消除由“创建进度条地图文本”动作所创建的所有进度条地图文本。"
         }
       },
       "destroyDummy": {
@@ -2882,7 +2889,8 @@
       },
       "startGameMode": {
         "description": {
-          "en-US": "Starts the gamemode. This action doesn't have an effect if the game is already in progress."
+          "en-US": "Starts the gamemode. This action doesn't have an effect if the game is already in progress.",
+          "zh-CN": "开始游戏模式。若游戏已在进行中，此动作不会生效。"
         }
       },
       "startGrantingAssistFor": {
@@ -3797,7 +3805,9 @@
             "en-US": "The left-hand side of the comparison. This may be any value type if the operation is == or !=. Otherwise, real numbers are expected.",
             "zh-CN": "比较式的左边。如果操作为“==”或“!=”，则可以为任意类型的值。否则此值应为实数。"
           },
-          null,
+          {
+            "zh-CN": "指定比较操作。"
+          },
           {
             "en-US": "The right-hand side of the comparison. This may be any value type if the operation is == or !=. Otherwise, real numbers are expected.",
             "zh-CN": "比较式的右边。如果操作为“==”或“!=”，则可以为任意类型的值。否则此值应为实数。"
@@ -4764,7 +4774,8 @@
       },
       "getNumberOfTextIds": {
         "description": {
-          "en-US": "The current number of Text instances started from the Create HUD Text, Create In-World Text, Create Progress Bar HUD text, or Create Progress Bar In-World Text Action."
+          "en-US": "The current number of Text instances started from the Create HUD Text, Create In-World Text, Create Progress Bar HUD text, or Create Progress Bar In-World Text Action.",
+          "zh-CN": "由“创建HUD文本”、“创建地图文本”、“创建进度条HUD文本”或“创建进度条地图文本”动作启动的文本副本的当前数量。"
         }
       },
       "getObjectivePosition": {
@@ -4860,7 +4871,8 @@
         },
         "params": [
           {
-            "en-US": "The player whose view to use for the check."
+            "en-US": "The player whose view to use for the check.",
+            "zh-CN": "检测此名玩家的视野。"
           },
           {
             "en-US": "The team or teams on which to consider players.",
@@ -4956,11 +4968,13 @@
       },
       "getSpawnPoints": {
         "description": {
-          "en-US": "The active spawn points for a team or for the match, provided as an array of position vectors."
+          "en-US": "The active spawn points for a team or for the match, provided as an array of position vectors.",
+          "zh-CN": "队伍或比赛中激活的重生点，以实体数组的形式提供。"
         },
         "params": [
           {
-            "en-US": "The team whose spawn points to acquire."
+            "en-US": "The team whose spawn points to acquire.",
+            "zh-CN": "获取此队伍的重生点。"
           }
         ]
       },
@@ -5186,17 +5200,21 @@
       },
       "ifThenElse": {
         "description": {
-          "en-US": "Results in the Then value when the If condition is true; otherwise, results in the Else value."
+          "en-US": "Results in the Then value when the If condition is true; otherwise, results in the Else value.",
+          "zh-CN": "如果If后面的条件为真，则结果为Then后面的值；否则结果为Else后面的值。"
         },
         "params": [
           {
-            "en-US": "If this condition evaluates to true, the result of the value is then; otherwise, the result is else."
+            "en-US": "If this condition evaluates to true, the result of the value is then; otherwise, the result is else.",
+            "zh-CN": "如果此条件为真，则结果为Then后面的值；否则结果为Else后面的值。"
           },
           {
-            "en-US": "The result of the value when the if condition evaluates to true."
+            "en-US": "The result of the value when the if condition evaluates to true.",
+            "zh-CN": "如果条件为真，则结果是这个值。"
           },
           {
-            "en-US": "The result of the value when the if condition evaluates to false."
+            "en-US": "The result of the value when the if condition evaluates to false.",
+            "zh-CN": "如果条件不为真，则结果是这个值。"
           }
         ]
       },
@@ -6113,13 +6131,16 @@
             "zh-CN": "射线结束的位置.如果此处填入一名玩家,则使用从此玩家脚部向上2米的位置"
           },
           {
-            "en-US": "Which players can be hit by this ray cast."
+            "en-US": "Which players can be hit by this ray cast.",
+            "zh-CN": "哪些玩家可以被射线击中。"
           },
           {
-            "en-US": "Which players cannot be hit by this ray cast. This list takes precedence over players to include."
+            "en-US": "Which players cannot be hit by this ray cast. This list takes precedence over players to include.",
+            "zh-CN": "射线不会击中的玩家。此列表将优先于“包括玩家”。"
           },
           {
-            "en-US": "Whether player-owned objects (such as barriers or turrets) should be included in the ray cast."
+            "en-US": "Whether player-owned objects (such as barriers or turrets) should be included in the ray cast.",
+            "zh-CN": "玩家拥有的物体（如屏障或炮台）是否包括在射线中。"
           }
         ]
       },
@@ -6672,28 +6693,7 @@
       "setHealingDealt.params[1]",
       "string.params[0]"
     ],
-    "zh-CN": [
-      "__forPlayerVariable__.params[0]",
-      "__forPlayerVariable__.params[1]",
-      "__forPlayerVariable__.params[2]",
-      "__forPlayerVariable__.params[3]",
-      "__forPlayerVariable__.params[4]",
-      "compare.params[1]",
-      "destroyAllProgressBarHudText",
-      "destroyAllProgressBarInWorldText",
-      "getNumberOfTextIds",
-      "getPlayersInViewAngle.params[0]",
-      "getSpawnPoints",
-      "getSpawnPoints.params[0]",
-      "ifThenElse",
-      "ifThenElse.params[0]",
-      "ifThenElse.params[1]",
-      "ifThenElse.params[2]",
-      "raycastHitPlayer.params[2]",
-      "raycastHitPlayer.params[3]",
-      "raycastHitPlayer.params[4]",
-      "startGameMode"
-    ]
+    "zh-CN": []
   },
   "locales": [
     "en-US",
@@ -6702,11 +6702,11 @@
   "pendingLocales": [],
   "provenance": {
     "generator": "workshop-catalog-gen",
-    "generatorVersion": "1.24.0",
+    "generatorVersion": "1.34.2",
     "license": "MIT (in-game Workshop documentation text and community zh-CN reference text; provenance in docs/source-attribution/catalog.md)",
     "reviewed": true,
-    "source": "en-US action/value and parameter descriptions imported from the pinned workshop-data export at commit 5a7d0e294b8cad73b9701987bb584d0551d7fa4d (in-game Workshop documentation text); reviewed reductions for source text violating the content rules are recorded in the importer's REVIEWED_TEXT table; zh-CN action/value and parameter descriptions cross-checked from the two records of the zh-CN source artifact; source disagreements arbitrate to the zh-name-keyed record except the importer's ZH_USE_SECONDARY table, cleaned texts are recorded verbatim and uncovered positions are explicit gaps"
+    "source": "en-US descriptions imported from the pinned workshop-data export at commit 5a7d0e294b8cad73b9701987bb584d0551d7fa4d; reviewed reductions are in REVIEWED_TEXT; zh-CN descriptions are cross-checked from the two zh-CN source records; disagreements arbitrate to the zh-name-keyed record except ZH_USE_SECONDARY; remaining zh-CN gaps fill verbatim from ZH_CLIENT_GAP_FILL (client zhCN export)"
   },
   "schemaVersion": 1,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
