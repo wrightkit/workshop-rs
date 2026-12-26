@@ -89,20 +89,24 @@ fn client_zh_cn_exports_parse_without_raw_settings_and_round_trip() {
 }
 
 #[test]
-fn bare_modes_emit_without_braces_and_keep_disabled_modes_braced() {
+fn bare_modes_parse_and_emit_canonical_braced_blocks() {
     let catalog = catalog();
-    for (name, bare_line) in [("bounty_hunter.ow", "赏金猎手"), ("hall.ow", "死斗")] {
+    for (name, header, en_header) in [
+        ("bounty_hunter.ow", "赏金猎手 {", "Bounty Hunter {"),
+        ("hall.ow", "死斗 {", "Deathmatch {"),
+    ] {
         let program = parser::parse(&fixture_source(name), &catalog, &zh()).unwrap();
         let emitted = emitter::emit(&program, &catalog, &zh()).unwrap();
         assert!(
-            emitted.lines().any(|line| line.trim() == bare_line),
-            "{name} should emit bare `{bare_line}` line:\n{emitted}"
+            emitted.lines().any(|line| line.trim() == header),
+            "{name} should emit braced `{header}` line:\n{emitted}"
+        );
+        let en_emitted = emitter::emit(&program, &catalog, &en()).unwrap();
+        assert!(
+            en_emitted.lines().any(|line| line.trim() == en_header),
+            "{name} should emit braced `{en_header}` line:\n{en_emitted}"
         );
     }
-
-    let program = parser::parse(&fixture_source("bounty_hunter.ow"), &catalog, &zh()).unwrap();
-    let en_emitted = emitter::emit(&program, &catalog, &en()).unwrap();
-    assert!(en_emitted.contains("Bounty Hunter"), "{en_emitted}");
 }
 
 #[test]

@@ -133,13 +133,6 @@ impl EmitContext<'_> {
             } else {
                 display
             };
-            let has_members = children.iter().any(
-                |member| !matches!(member, SettingsNode::Bool { name: n, .. } if n == "enabled"),
-            );
-            if !disabled && !has_members {
-                self.line(2, &header)?;
-                continue;
-            }
             self.line(2, &format!("{header} {{"))?;
             for member in children {
                 if matches!(member, SettingsNode::Bool { name: n, .. } if n == "enabled") {
