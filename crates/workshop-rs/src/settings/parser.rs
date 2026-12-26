@@ -117,11 +117,23 @@ impl ParseContext<'_> {
                     mode_end,
                 )
                 .ok();
-            self.expect(TokenKind::LBrace, "expected '{' after game mode")?;
-            let mut mode_children = if let Some(mode) = mode {
-                self.settings_members(&[PathPart::Part("gamemodes"), PathPart::Part(mode)], None)?
+            let mut mode_children = if matches!(self.peek_kind_at(0), Some(TokenKind::LBrace)) {
+                self.expect(TokenKind::LBrace, "expected '{' after game mode")?;
+                if let Some(mode) = mode {
+                    self.settings_members(
+                        &[PathPart::Part("gamemodes"), PathPart::Part(mode)],
+                        None,
+                    )?
+                } else {
+                    self.settings_opaque_members()?
+                }
             } else {
-                self.settings_opaque_members()?
+                if self.peek().is_some_and(|token| {
+                    token.start.line <= mode_end.line && !matches!(token.kind, TokenKind::RBrace)
+                }) {
+                    self.expect(TokenKind::LBrace, "expected '{' after game mode")?;
+                }
+                Vec::new()
             };
             if disabled {
                 mode_children.insert(
@@ -148,9 +160,14 @@ impl ParseContext<'_> {
     }
 
     pub(crate) fn settings_heroes(&mut self, start: Position) -> Result<SettingsNode> {
-        let mut teams = Vec::new();
+        let mut teams: Vec<SettingsNode> = Vec::new();
+        let mut direct_heroes = Vec::new();
         while !matches!(self.peek_kind_at(0), Some(TokenKind::RBrace)) {
             let (team_display, team_start, team_end) = self.phrase_on_line_with_colon()?;
+            if let Some(group) = self.settings_hero_group(&team_display, team_start, team_end)? {
+                direct_heroes.push(group);
+                continue;
+            }
             let team = self.resolve_settings_name(
                 table::TEAM_NAMES,
                 "teams",
@@ -162,26 +179,8 @@ impl ParseContext<'_> {
             let mut team_children = Vec::new();
             while !matches!(self.peek_kind_at(0), Some(TokenKind::RBrace)) {
                 let (display, child_start, child_end) = self.phrase_on_line_with_colon()?;
-                if matches!(self.peek_kind_at(0), Some(TokenKind::LBrace))
-                    && let Ok(hero) = self.resolve_settings_name_extended(
-                        table::HERO_NAMES,
-                        table::GENERATED_HERO_NAMES,
-                        "heroes",
-                        &display,
-                        child_start,
-                        child_end,
-                    )
-                {
-                    self.expect(TokenKind::LBrace, "expected '{' after hero settings group")?;
-                    let children = self.settings_members(
-                        &[PathPart::Part("heroes"), PathPart::Team, PathPart::Hero],
-                        Some(hero),
-                    )?;
-                    team_children.push(SettingsNode::Group {
-                        name: hero.to_string(),
-                        children,
-                        span: Some(self.settings_span(child_start)),
-                    });
+                if let Some(group) = self.settings_hero_group(&display, child_start, child_end)? {
+                    team_children.push(group);
                 } else {
                     team_children.push(self.settings_member_named(
                         display,
@@ -200,6 +199,22 @@ impl ParseContext<'_> {
             });
         }
         self.expect(TokenKind::RBrace, "expected '}' after heroes")?;
+        if !direct_heroes.is_empty() {
+            if let Some(team) = teams
+                .iter_mut()
+                .find(|node| matches!(node, SettingsNode::Group { name, .. } if name == "allTeams"))
+            {
+                if let SettingsNode::Group { children, .. } = team {
+                    children.extend(direct_heroes);
+                }
+            } else {
+                teams.push(SettingsNode::Group {
+                    name: "allTeams".to_string(),
+                    children: direct_heroes,
+                    span: None,
+                });
+            }
+        }
         Ok(SettingsNode::Group {
             name: "heroes".to_string(),
             children: teams,
@@ -219,6 +234,37 @@ impl ParseContext<'_> {
         }
         self.expect(TokenKind::RBrace, "expected '}' after settings group")?;
         Ok(children)
+    }
+
+    fn settings_hero_group(
+        &mut self,
+        display: &str,
+        start: Position,
+        end: Position,
+    ) -> Result<Option<SettingsNode>> {
+        if !matches!(self.peek_kind_at(0), Some(TokenKind::LBrace)) {
+            return Ok(None);
+        }
+        let Ok(hero) = self.resolve_settings_name_extended(
+            table::HERO_NAMES,
+            table::GENERATED_HERO_NAMES,
+            "heroes",
+            display,
+            start,
+            end,
+        ) else {
+            return Ok(None);
+        };
+        self.expect(TokenKind::LBrace, "expected '{' after hero settings group")?;
+        let children = self.settings_members(
+            &[PathPart::Part("heroes"), PathPart::Team, PathPart::Hero],
+            Some(hero),
+        )?;
+        Ok(Some(SettingsNode::Group {
+            name: hero.to_string(),
+            children,
+            span: Some(self.settings_span(start)),
+        }))
     }
 
     fn find_settings_entry(
