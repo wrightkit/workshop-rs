@@ -1,0 +1,54 @@
+{
+  "schema": "raw-workshop-settings-blocks/v1",
+  "purpose": "Client-exported zh-CN Workshop settings blocks from game Copy Script output, vendored verbatim to pin client settings syntax compatibility",
+  "origin": "Overwatch in-game Copy Script export on client build 2.26.0.1.156318N (zh-CN)",
+  "rights": "Game documentation and UI strings remain the property of Blizzard Entertainment; vendored as compatibility-test inputs.",
+  "evidence": {
+    "client_build": "2.26.0.1.156318N",
+    "locale": "zh-CN",
+    "acquisition": "Each block was copied from the game Copy Script feature and verified by importing into a live Overwatch client on build 2.26.0.1.156318N.",
+    "baseline_failures": "At workshop-rs 1.34.2 these exports failed settings parsing on bare mode lines (赏金猎手, 死斗), mode keys outside MODE_NAMES (push, clash, flashpoint, bountyHunter), or hero groups placed directly under 英雄 alongside 综合 (hero_level.ow D.Mon)."
+  },
+  "artifacts": [
+    {
+      "id": "bounty-hunter",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/bounty_hunter.ow",
+      "artifact_sha256": "7cdf7dc0944c1f085fcce701d78b4e45f7c20e9a3b1ff2953a6711c8578c3edd"
+    },
+    {
+      "id": "control-occupation",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/control_occupation.ow",
+      "artifact_sha256": "90b9d3f68765dff79bb0c92a208de97f5426628023cb55a6af28c4c12a52032f"
+    },
+    {
+      "id": "deathmatch",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/deathmatch.ow",
+      "artifact_sha256": "283fff84352dbc031803b35a06066e0cdaf7376b5ab1f4d94f22cd2de8a362c6"
+    },
+    {
+      "id": "escort",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/escort.ow",
+      "artifact_sha256": "f95f6d0de448391fe38c7477e29baabbbdbed99ea7364a3210d254585c609438"
+    },
+    {
+      "id": "hall",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/hall.ow",
+      "artifact_sha256": "0605e2f126963d8e9934cee629d67c2af5dbfa0679c69a9bc97c35b33d4a7551"
+    },
+    {
+      "id": "hero-level",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/hero_level.ow",
+      "artifact_sha256": "486bf78376cb54e9acbe660474580a4d07002a45498ddcf1ffd30c614f3d07ab"
+    },
+    {
+      "id": "push",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/push.ow",
+      "artifact_sha256": "d22f90b60b1e265d536954e5fd76d6d8b5d51d0063543ff1f6d54100fa57d037"
+    },
+    {
+      "id": "team",
+      "source_fixture": "crates/workshop-rs/tests/fixtures/settings/client-zh-CN/team.ow",
+      "artifact_sha256": "6b89089fe373e85e4e0ae17f58e9005aecfe648c4f70ff8b5ebd00f7a3a27693"
+    }
+  ]
+}

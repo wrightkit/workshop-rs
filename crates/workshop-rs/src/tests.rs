@@ -24,6 +24,8 @@ mod roundtrip;
 mod rule_events;
 #[path = "../tests/settings_aliases.rs"]
 mod settings_aliases;
+#[path = "../tests/settings_client_exports.rs"]
+mod settings_client_exports;
 #[path = "../tests/settings_pipeline.rs"]
 mod settings_pipeline;
 #[path = "../tests/source_map.rs"]
