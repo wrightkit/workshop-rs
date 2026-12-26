@@ -146,7 +146,11 @@ fn every_action_and_value_resolves_zh_cn_description_or_names_a_gap() {
         }
     }
     assert!(described > 0);
-    assert!(fallen_back > 0, "the zh-CN gap list is exercised");
+    assert!(
+        entry_gaps.is_empty() && param_gaps.is_empty(),
+        "the shipped zh-CN dataset declares no gaps"
+    );
+    assert_eq!(fallen_back, 0, "no zh-CN text falls back to en-US");
 }
 
 #[test]
@@ -171,13 +175,13 @@ fn positions_without_text_never_fabricate_a_description() {
             "{id} parameter {position}"
         );
     }
-    // `compare.params[1]` is gapped in both locales: zh-CN has no en-US text
-    // to fall back to and resolves to None.
-    assert!(
-        catalog
-            .param_description(Kind::Value, "compare", 1, &zh())
-            .is_none()
-    );
+    // `compare.params[1]` has no en-US text but carries client zh-CN text, so
+    // it resolves in zh-CN without fallback.
+    let compare_zh = catalog
+        .param_description(Kind::Value, "compare", 1, &zh())
+        .expect("compare parameter 1 resolves its zh-CN text");
+    assert_eq!(compare_zh.locale, zh());
+    assert!(!compare_zh.fallback);
     // A position uncovered in en-US but covered in zh-CN still resolves the
     // zh-CN text: an en-US gap never hides another locale's text.
     let zh_text = catalog
@@ -198,22 +202,59 @@ fn positions_without_text_never_fabricate_a_description() {
     );
 }
 
+fn gapped_zh_catalog(entry_gaps: &[&str], param_gaps: &[(&str, usize)]) -> Catalog {
+    let mut catalog = catalog();
+    let mut raw: Value =
+        serde_json::from_str(DESCRIPTIONS_DATA).expect("descriptions data is JSON");
+    let mut added = Vec::new();
+    for id in entry_gaps {
+        for section in ["actions", "values"] {
+            if !raw["entries"][section][id].is_null() {
+                raw["entries"][section][id]["description"]
+                    .as_object_mut()
+                    .expect("description is an object")
+                    .remove("zh-CN");
+                added.push(Value::String((*id).to_string()));
+            }
+        }
+    }
+    for (id, position) in param_gaps {
+        for section in ["actions", "values"] {
+            if !raw["entries"][section][id].is_null() {
+                raw["entries"][section][id]["params"][position]
+                    .as_object_mut()
+                    .expect("parameter description is an object")
+                    .remove("zh-CN");
+                added.push(Value::String(format!("{id}.params[{position}]")));
+            }
+        }
+    }
+    let mut gaps = raw["gaps"]["zh-CN"].as_array().cloned().unwrap_or_default();
+    gaps.extend(added);
+    raw["gaps"]["zh-CN"] = Value::Array(gaps);
+    let json = serde_json::to_string(&raw).expect("reserializes");
+    catalog
+        .load_descriptions_unverified(&json)
+        .expect("synthetic gapped dataset loads");
+    catalog
+}
+
 #[test]
 fn gapped_locale_falls_back_to_primary_marked() {
     let catalog = catalog();
-    // `getSpawnPoints` carries en-US text while zh-CN is an explicit gap.
     let direct = catalog
         .description(Kind::Value, "getSpawnPoints", &en())
         .expect("en-US text exists");
     assert!(!direct.fallback);
     assert_eq!(direct.locale, en());
-    let fallen_back = catalog
+    let gapped = gapped_zh_catalog(&["getSpawnPoints"], &[("getSpawnPoints", 0)]);
+    let fallen_back = gapped
         .description(Kind::Value, "getSpawnPoints", &zh())
         .expect("zh-CN falls back to en-US");
     assert!(fallen_back.fallback, "the fallback is visibly marked");
     assert_eq!(fallen_back.locale, en(), "the returned text is en-US");
     assert_eq!(fallen_back.text, direct.text);
-    let param = catalog
+    let param = gapped
         .param_description(Kind::Value, "getSpawnPoints", 0, &zh())
         .expect("parameter zh-CN falls back to en-US");
     assert!(param.fallback);
@@ -284,9 +325,21 @@ fn lookup_in_another_shipped_locale_surfaces_text() {
 
 #[test]
 fn lookup_in_a_shipped_locale_marks_gapped_fallback() {
-    let catalog = catalog();
-    // `getSpawnPoints` is a zh-CN gap: lookup still answers, with the en-US
-    // text visibly marked as a fallback.
+    let shipped = catalog();
+    let matches = shipped.lookup(&zh(), "重生点").expect("lookup answers");
+    let filled = matches
+        .iter()
+        .find_map(|lookup| match lookup {
+            LookupMatch::Builtin {
+                id, description, ..
+            } if id == "getSpawnPoints" => description.as_ref(),
+            _ => None,
+        })
+        .expect("zh-CN lookup resolves the entry");
+    assert!(!filled.fallback);
+    assert_eq!(filled.locale, zh());
+
+    let catalog = gapped_zh_catalog(&["getSpawnPoints"], &[]);
     let matches = catalog.lookup(&zh(), "重生点").expect("lookup answers");
     let description = matches
         .iter()
@@ -436,4 +489,62 @@ fn builtin_attaches_descriptions() {
         .description(Kind::Action, "createHudText", &en())
         .expect("the embedded dataset attaches");
     assert!(!description.text.is_empty());
+}
+
+#[test]
+fn client_gap_fill_resolves_all_twenty_positions_without_touching_arbitration() {
+    let catalog = catalog();
+    for (kind, id) in [
+        (Kind::Action, "destroyAllProgressBarHudText"),
+        (Kind::Action, "destroyAllProgressBarInWorldText"),
+        (Kind::Value, "getNumberOfTextIds"),
+        (Kind::Value, "getSpawnPoints"),
+        (Kind::Value, "ifThenElse"),
+        (Kind::Action, "startGameMode"),
+    ] {
+        let description = catalog
+            .description(kind, id, &zh())
+            .unwrap_or_else(|| panic!("{id} resolves zh-CN description"));
+        assert_eq!(description.locale, zh());
+        assert!(!description.fallback);
+        assert!(!description.text.is_empty());
+    }
+    for (kind, id, positions) in [
+        (
+            Kind::Action,
+            "__forPlayerVariable__",
+            [0, 1, 2, 3, 4].as_slice(),
+        ),
+        (Kind::Value, "ifThenElse", [0, 1, 2].as_slice()),
+        (Kind::Value, "raycastHitPlayer", [2, 3, 4].as_slice()),
+        (Kind::Value, "compare", [1].as_slice()),
+        (Kind::Value, "getPlayersInViewAngle", [0].as_slice()),
+        (Kind::Value, "getSpawnPoints", [0].as_slice()),
+    ] {
+        for position in positions {
+            let description = catalog
+                .param_description(kind, id, *position, &zh())
+                .unwrap_or_else(|| panic!("{id} parameter {position} resolves zh-CN"));
+            assert_eq!(description.locale, zh());
+            assert!(!description.fallback);
+        }
+    }
+
+    for (id, expected) in [
+        (
+            "getVerticalSpeed",
+            "一名玩家在垂直方向上的当前速度,单位为米/秒.排除所有水平方向的运动,包括沿斜坡方向的运动.",
+        ),
+        ("isUsingAbility2", "指定玩家是否在使用技能 2。"),
+        ("tan", "指定角度(以弧度为单位)的正切值."),
+        ("getPlayersInViewAngle", "在该视角内指定队伍的玩家。"),
+    ] {
+        let description = catalog
+            .description(Kind::Value, id, &zh())
+            .unwrap_or_else(|| panic!("{id} resolves zh-CN"));
+        assert_eq!(
+            description.text, expected,
+            "arbitrated text changed for {id}"
+        );
+    }
 }

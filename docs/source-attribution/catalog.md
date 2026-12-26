@@ -181,10 +181,16 @@ generator version, source, license, and review status like the catalog's.
   except for the positions the importer's `ZH_USE_SECONDARY` table
   names, and a `ZH_REVIEWED_TEXT` table records reviewed reductions (for
   example the primary record's `数列` where every other zh-CN text and
-  the catalog's zh-CN names use `数组`). Coverage is 468 of 474 entry
-  descriptions and 760 of 774 parameter descriptions; the 20 uncovered
-  positions are explicit `gaps."zh-CN"` entries and fall back to en-US
-  marked (`Description.fallback`) rather than carrying invented text.
+  the catalog's zh-CN names use `数组`). The importer's `ZH_CLIENT_GAP_FILL`
+  table supplies the 20 positions that have neither a `primary` nor a
+  `secondary` text, using verbatim client `zh-CN` documentation strings
+  exported from game build `2.26.0.1.156318N` via OWLib DataTool
+  (`--language zhCN --rcn`) and checked against the en-US descriptions; it
+  never overrides a resolved source text, and the generator fails if an
+  entry stops filling an uncovered position. Coverage is 474 of 474 entry
+  descriptions and 774 of 774 parameter descriptions, with an empty
+  `gaps."zh-CN"` list (fallback to en-US marked by `Description.fallback`
+  remains the resolution behavior for any gapped locale).
 * Other declared catalog locales fall back to `en-US` at resolution time
   with the fallback marked (`Description.fallback`), so partial future
   locales never need fabricated text.
