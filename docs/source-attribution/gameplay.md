@@ -32,7 +32,7 @@ China hero detail pages (`ow.blizzard.cn/heroes/<id>/`) and patch notes,
 accessed 2026-10-08.
 
 The current identity digest is
-`sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f`.
+`sha256:a5f2b69e8c60aa11d4133c8631ca2aa6104eb0b7ba5628bf087f601705d5ddb7`.
 
 Representative ability keywords are semantic labels, not Blizzard or Workshop
 enum values. Their labels and the six variant names/shapes are source-linked to

@@ -421,17 +421,18 @@ fn embedded_hudson_is_an_official_source_only_hero() {
     ] {
         assert_eq!(hudson.name().value().get(locale), Some(name));
     }
-    for (slot, en, zh_cn) in [
-        ("primaryFire", "Interrogator", "审讯者"),
-        ("secondaryFire", "Weatherproof", "挡雨伞"),
-        ("ability1", "Roughhouse", "大摆拳"),
-        ("ability2", "High Line", "飞檐索"),
-        ("ultimate", "Lights Out", "关灯开揍"),
-        ("passive", "Stakeout", "严密盯梢"),
+    for (slot, en, zh_cn, zh_tw) in [
+        ("primaryFire", "Interrogator", "审讯者", "審問官"),
+        ("secondaryFire", "Weatherproof", "挡雨伞", "風雨無阻"),
+        ("ability1", "High Line", "飞檐索", "高空繩索"),
+        ("ability2", "Roughhouse", "大摆拳", "大打出手"),
+        ("ultimate", "Lights Out", "关灯开揍", "天昏地暗"),
+        ("passive", "Stakeout", "严密盯梢", "盯梢"),
     ] {
         let ability = hudson.ability(&LogicalSlot::new(slot)).unwrap();
         assert_eq!(ability.name().value().get("en-US"), Some(en));
         assert_eq!(ability.name().value().get("zh-CN"), Some(zh_cn));
+        assert_eq!(ability.name().value().get("zh-TW"), Some(zh_tw));
     }
     for source_record in hudson.sources().iter().chain(hudson.name().sources()) {
         assert_eq!(source_record.source, OFFICIAL_HERO_SOURCE);
@@ -523,7 +524,7 @@ fn representative_hero_and_ability_records_round_trip_through_json() {
 #[test]
 fn loader_rejects_stale_digest_and_unsupported_schema() {
     let stale = GAMEPLAY_DATA.replacen(
-        "1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f",
+        "a5f2b69e8c60aa11d4133c8631ca2aa6104eb0b7ba5628bf087f601705d5ddb7",
         "e15bf17d413e7057bc7ef25e90a6e33df1a79e279a9dbff41e643a30fb9f7635",
         1,
     );

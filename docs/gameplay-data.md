@@ -24,7 +24,7 @@ so formatting and input key order do not change the identity. The loader also
 sorts heroes and abilities before building lookup indexes.
 
 The committed dataset identity is version `2026-10-06` with digest
-`sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f`.
+`sha256:a5f2b69e8c60aa11d4133c8631ca2aa6104eb0b7ba5628bf087f601705d5ddb7`.
 
 ## Source records and known gaps
 

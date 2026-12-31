@@ -3459,36 +3459,7 @@
           "sources": [
             {
               "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
-              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
-              "source": "Blizzard Entertainment official Overwatch hero detail"
-            }
-          ],
-          "name": {
-            "sources": [
-              {
-                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
-                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
-                "source": "Blizzard Entertainment official Overwatch hero detail"
-              },
-              {
-                "locator": "https://ow.blizzard.cn/heroes/hudson/",
-                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
-                "source": "Blizzard Entertainment official Overwatch hero detail"
-              }
-            ],
-            "value": {
-              "en-US": "Roughhouse",
-              "zh-CN": "大摆拳",
-              "zh-TW": "大打出手"
-            }
-          },
-          "slot": "ability1"
-        },
-        {
-          "sources": [
-            {
-              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
-              "note": "hero identity and ability slot order per official hero detail; accessed 2026-12-09",
+              "note": "ability slot order confirmed by in-game keybinds (High Line LSHIFT, Roughhouse E); accessed 2026-12-31",
               "source": "Blizzard Entertainment official Overwatch hero detail"
             }
           ],
@@ -3509,6 +3480,35 @@
               "en-US": "High Line",
               "zh-CN": "飞檐索",
               "zh-TW": "高空繩索"
+            }
+          },
+          "slot": "ability1"
+        },
+        {
+          "sources": [
+            {
+              "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+              "note": "ability slot order confirmed by in-game keybinds (High Line LSHIFT, Roughhouse E); accessed 2026-12-31",
+              "source": "Blizzard Entertainment official Overwatch hero detail"
+            }
+          ],
+          "name": {
+            "sources": [
+              {
+                "locator": "https://overwatch.blizzard.com/en-us/heroes/hudson/",
+                "note": "localized names verified on the official localized hero detail pages; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              },
+              {
+                "locator": "https://ow.blizzard.cn/heroes/hudson/",
+                "note": "zh-CN names from the official Overwatch China hero detail; accessed 2026-12-09",
+                "source": "Blizzard Entertainment official Overwatch hero detail"
+              }
+            ],
+            "value": {
+              "en-US": "Roughhouse",
+              "zh-CN": "大摆拳",
+              "zh-TW": "大打出手"
             }
           },
           "slot": "ability2"
@@ -9934,7 +9934,7 @@
   ],
   "identity": {
     "datasetId": "overwatch-workshop-hero-gameplay",
-    "digest": "sha256:1196eea36e70c766da01d678ed6d8cf9d25f399ba4c988833286672db68ccb5f",
+    "digest": "sha256:a5f2b69e8c60aa11d4133c8631ca2aa6104eb0b7ba5628bf087f601705d5ddb7",
     "license": "MIT-compatible user-provided export",
     "reviewed": true,
     "source": "workshop-data/workshop-data.json@5a7d0e294b8cad73b9701987bb584d0551d7fa4d",
