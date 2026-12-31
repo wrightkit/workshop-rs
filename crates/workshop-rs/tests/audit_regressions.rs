@@ -250,7 +250,7 @@ fn rowless_hero_composes_templated_labels() {
 
 #[test]
 fn rowless_hero_composes_templated_labels_in_the_target_locale() {
-    let source = "settings\n{\n    heroes\n    {\n        Team 1\n        {\n            Doctrine\n            {\n                ability1Cooldown%: 50%\n            }\n            Hudson\n            {\n                ability1Cooldown%: 40%\n            }\n        }\n    }\n}";
+    let source = "settings\n{\n    heroes\n    {\n        Team 1\n        {\n            Doctrine\n            {\n                ability1Cooldown%: 50%\n            }\n            Hudson\n            {\n                ability1Cooldown%: 40%\n                ability2Cooldown%: 50%\n            }\n        }\n    }\n}";
     let program = internal::parse(source);
     let zh = workshop_rs::catalog::Locale::new("zh-CN");
     let emitted = internal::emit_in(&program, &zh);
@@ -259,8 +259,12 @@ fn rowless_hero_composes_templated_labels_in_the_target_locale() {
         "the template must compose in zh-CN, got:\n{emitted}"
     );
     assert!(
-        emitted.contains("大摆拳冷却时间: 40%"),
-        "the template must compose in zh-CN, got:\n{emitted}"
+        emitted.contains("飞檐索冷却时间: 40%"),
+        "ability1 must bind High Line (LSHIFT), got:\n{emitted}"
+    );
+    assert!(
+        emitted.contains("大摆拳冷却时间: 50%"),
+        "ability2 must bind Roughhouse (E), got:\n{emitted}"
     );
     assert!(
         !emitted.contains("Cooldown Time"),
