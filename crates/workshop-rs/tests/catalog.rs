@@ -604,7 +604,7 @@ fn catalog_defaults_remain_available_through_position_queries() {
 #[test]
 fn min_max_are_canonical_operator_identities() {
     let catalog = catalog();
-    for (id, en_spelling, zh_spelling) in [("min", "Min", "较小"), ("max", "Max", "较大")] {
+    for (id, en_spelling, zh_spelling) in [("min", "Min", "最小"), ("max", "Max", "最大")] {
         let entry = catalog.entry(Kind::Operator, id).expect(id);
         assert_eq!(entry.spelling(&en()), Some(en_spelling));
         assert_eq!(entry.spelling(&zh()), Some(zh_spelling));

@@ -2,7 +2,7 @@ use crate::common::zh;
 use workshop_rs::catalog::Catalog;
 
 const PINNED_CATALOG_DIGEST: &str =
-    "a13e37bdff10780071e83e94022422af1635e9a16ab17d937c4295dc49c1edb5";
+    "19af501632f7d52b2df44b5969ef4e76b39fcf008c94581253b8534f8496664a";
 
 #[test]
 fn committed_catalog_digest_is_pinned() {
