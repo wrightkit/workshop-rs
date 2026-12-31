@@ -507,3 +507,89 @@ fn zh_cn_secondary_fire_accepts_disabled_only_at_that_key() {
     parser::parse(&settings("无需装弹: 禁用"), &catalog, &locale)
         .expect_err("禁用 is not a general boolean spelling");
 }
+
+#[test]
+fn zh_cn_min_max_modify_operations_emit_and_round_trip() {
+    let source = r#"
+        variables {
+            global: 0: g
+            player: 0: p
+        }
+        rule ("min-max") {
+            event { Ongoing - Global; }
+            actions {
+                Modify Global Variable(g, Min, 1);
+                Modify Player Variable(Event Player, p, Max, 2);
+                Modify Global Variable At Index(g, 0, Min, 3);
+                Modify Player Variable At Index(Event Player, p, 1, Max, 4);
+                Set Global Variable(g, Min(5, 6));
+                Set Global Variable(g, Max(7, 8));
+            }
+        }
+    "#;
+    let program = internal::parse_in(source, &zh());
+    let emitted = internal::emit_in(&program, &zh());
+    // The client's modify-operation slot spells Min/Max 最小/最大, while the
+    // Max/Min value functions stay 较小/较大 (wrightkit/opy-rs#814).
+    assert!(emitted.contains("修改全局变量(g, 最小, 1);"), "{emitted}");
+    assert!(
+        emitted.contains("修改玩家变量(事件玩家, p, 最大, 2);"),
+        "{emitted}"
+    );
+    assert!(
+        emitted.contains("在索引处修改全局变量(g, 0, 最小, 3);"),
+        "{emitted}"
+    );
+    assert!(
+        emitted.contains("在索引处修改玩家变量(事件玩家, p, 1, 最大, 4);"),
+        "{emitted}"
+    );
+    assert!(
+        emitted.contains("设置全局变量(g, 较小(5, 6));"),
+        "{emitted}"
+    );
+    assert!(
+        emitted.contains("设置全局变量(g, 较大(7, 8));"),
+        "{emitted}"
+    );
+    let reparsed = internal::parse_in(&emitted, &zh());
+    assert!(workshop_rs::roundtrip::equivalent_wir(&program, &reparsed));
+}
+
+#[test]
+fn zh_cn_min_max_modify_operations_accept_the_value_function_spellings() {
+    // The value-function spelling 较小/较大 stays accepted as a parse alias
+    // of the modify operator.
+    let text = r#"
+        variables {
+            global: 0: g
+        }
+        rule ("min-max-zh") {
+            event { Ongoing - Global; }
+            actions {
+                Modify Global Variable(g, 最小, 1);
+                Modify Global Variable(g, 最大, 2);
+                Modify Global Variable(g, 较小, 3);
+                Modify Global Variable(g, 较大, 4);
+            }
+        }
+    "#;
+    let program = internal::parse_in(text, &zh());
+    let ops: Vec<_> = program
+        .actions
+        .iter()
+        .filter_map(|action| match action {
+            workshop_rs::wir::Action::ModifyGlobalVariable { op, .. } => Some(*op),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        ops,
+        [
+            workshop_rs::wir::ModifyOp::Min,
+            workshop_rs::wir::ModifyOp::Max,
+            workshop_rs::wir::ModifyOp::Min,
+            workshop_rs::wir::ModifyOp::Max,
+        ]
+    );
+}
